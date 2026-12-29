@@ -42,8 +42,16 @@ const formSchema = z.object({
 type ProductFormValues = z.infer<typeof formSchema>;
 
 interface ProductFormProps {
-    initialData: Product & {images: PrismaImage[]}| null;
-    categories : Category[];
+    initialData:
+        | (Omit<Product, "mPrice" | "price" | "gstRate"> & {
+              mPrice: number;
+              price: number;
+              gstRate: number;
+              images: PrismaImage[];
+          })
+        | null;
+
+    categories: Category[];
     currentRating: CurrentRating[];
     poles: Poles[];
     brands: Brand[];

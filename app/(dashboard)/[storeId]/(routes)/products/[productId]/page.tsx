@@ -9,7 +9,7 @@ const ProductPage = async ({
 }) => {
 
 
-    const products = await prismadb.product.findUnique({
+    const RawProducts = await prismadb.product.findUnique({
             where: {
                 id: params.productId,
             }, include: {
@@ -17,6 +17,15 @@ const ProductPage = async ({
             },
         }
     )
+    const Products = RawProducts
+    ? {
+          ...RawProducts,
+          mPrice: RawProducts.mPrice.toNumber(),
+          price: RawProducts.price.toNumber(),
+          gstRate: RawProducts.gstRate.toNumber(),
+      }
+    : null;
+
     const categories = await prismadb.category.findMany({
         where: {
             storeId: params.storeId,
@@ -43,7 +52,7 @@ const ProductPage = async ({
     return(
         <div className="flex-col">
             <div className="flex-1 space-y-4 p-8 pt-6">
-                <ProductForm initialData={products} brands={brands} categories={categories} currentRating={currentRating} poles={poles}/>
+                <ProductForm initialData={Products} brands={brands} categories={categories} currentRating={currentRating} poles={poles}/>
             </div>
         </div>
     )

@@ -26,10 +26,10 @@ const Navbar = async () => {
                     <MainNav/>
                 </div>
                 <div className='ml-auto flex items-center space-x-4'>
-                     <UserButton afterSignOutUrl="/"/>
+                     <UserButton />
                 </div>
             </div>
         </div>
-    )
+    );
 }
 export default Navbar
